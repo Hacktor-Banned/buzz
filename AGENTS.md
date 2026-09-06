@@ -100,7 +100,7 @@ scripts/              # Dev tooling
 cp .env.example .env      # configure local environment
 just setup                # install deps, run migrations
 just relay                # start relay at ws://localhost:3000
-just ci                   # run before any PR
+just ci                   # full local gate when cross-component coverage is needed
 ```
 
 See CONTRIBUTING.md for full setup details and dependency requirements.
@@ -109,12 +109,20 @@ See CONTRIBUTING.md for full setup details and dependency requirements.
 
 ## Quality Gates
 
-Run `just ci` before every PR — it runs repository-wide formatting, lint,
-and static checks; Rust, Tauri, desktop, and mobile tests; and desktop and web
-builds. Clippy passing does not mean fmt passes; run both.
+Run existing formatting, lint, and tests for the changed component and behavior.
+Prose-only edits need applicable format and diff checks. Use `just ci` for
+cross-component changes or a failure that warrants the full local gate; it runs
+Rust, Tauri, desktop, and mobile checks plus desktop and web builds. Do not repeat
+successful checks without a relevant change or run a test both directly and
+through a broader suite. Keep the required CI and hooks.
 
-Run `just test` for integration tests if you touched `buzz-relay`,
-`buzz-db`, or `buzz-auth` — these require a running Postgres and Redis.
+Add a test only for an uncovered behavior change, usually one main path and a
+material failure path. Preserve distinct auth, secret, data-integrity, and other
+security invariants. Clippy and fmt cover different behavior; use both for changed
+Rust code.
+
+Run the relevant integration tests for relay, database, or authentication behavior
+changes. `just test` is the full integration suite and requires Postgres and Redis.
 
 **Pre-commit hooks** are installed automatically by `just setup` and auto-fix
 formatting via `stage_fixed`. Pre-commit runs fix variants in parallel (Rust
