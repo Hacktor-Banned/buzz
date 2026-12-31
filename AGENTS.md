@@ -1,5 +1,17 @@
 # AGENTS.md — AI Agent Contributor Guide
 
+## Working in the fork
+
+Target `Hacktor-Banned/buzz`. `block/buzz` is upstream. Activate Hermit before
+Git. Verify the remote and branch. Reuse an existing branch and PR for the task.
+
+For agent settings, read **all** of `desktop/src/features/agents/AGENTS.md`
+from disk before editing. Codex may truncate it.
+
+Decide reversible details, test, fix regressions and run the required PR checks.
+Finish independent work and report missing checks. Publish, rewrite history,
+merge, release or deploy only as authorized. Verify uncertain writes before retrying.
+
 This guide is for AI agents contributing to the Buzz codebase. It covers
 agent-specific context and conventions. For general contributor info (setup,
 code style, PR process, architecture), see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,5 +1,18 @@
 # Agent Configuration — Contributor Rules
 
+## Working on agent settings in the fork
+
+Trace the affected setting from its Rust source through IPC, the field model,
+and the UI. Reproduce the reported state, make the smallest complete fix,
+and run the relevant checks listed below. For onboarding or shared renderer
+changes, include `onboarding-agent-defaults.spec.ts`.
+
+Use the checked-in contracts and tests to resolve routine questions. The
+private planning notes below are background. If a design decision genuinely
+requires missing context, explain the decision and continue independent work.
+Use test data for sharing and access checks. Keep live publication, deployment,
+release, and merge within the existing authorization.
+
 Scope: `desktop/src/features/agents/` (config surfaces, shared config renderer,
 and the agent config core). Read this before changing how harness / provider /
 model / effort configuration is modeled, rendered, persisted, or applied.
@@ -236,7 +249,7 @@ with a TypeScript lookup table or an id comparison in a component.
    mid-conversation effort control without a plan ruling. The archived live-effort
    machinery lives on `archive/claude-config-gaps-live-effort` for reference only.
 
-12. **Owner-only builds constrain managed runtimes, not relay-agent mentions.**
+15. **Owner-only builds constrain managed runtimes, not relay-agent mentions.**
     The compiled owner-only capability applies when Desktop starts or deploys a
     managed agent. Independently operated relay agents with NIP-OA ownership
     remain eligible in every build when their verified owner's signed
